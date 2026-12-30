@@ -1,5 +1,7 @@
 #include "data.h"
 #include <cmath>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 float max(float a, float b) {
     if (a>b) {
@@ -8,21 +10,26 @@ float max(float a, float b) {
         return b;
     }
 }
+float min(float a, float b) {
+    if (a<b) {
+        return a;
+    } else {
+        return b;
+    }
+}
 float ReLU(float input) {
     return max(0,input);
 }
-struct data {
+struct Weather {
     float temp;
     float humidity;
     float pressure;
     float delta_pressure;
     float wind_speed;
     float wind_dir;
-    float yesterday;
-
-    float rain; //only for the past rain float
+    float rain;
 };
-data struct_data[87504];
+Weather struct_data[87504];
 void parse() {
     for (int i=0; i<87504; i++) {
         struct_data[i].temp=(raw_data[i*6]/20)-0.5;
@@ -31,10 +38,81 @@ void parse() {
         struct_data[i].delta_pressure=(i>3?(struct_data[i].pressure-struct_data[i-3].pressure)*200:0);
         struct_data[i].wind_speed=(raw_data[i*6+3]/20)-0.5;
         struct_data[i].wind_dir=sin(raw_data[i*6+4]*M_PI/180);
-        struct_data[i].rain=pow(raw_data[i*6+5], 1.5)-2.0f;
-        struct_data[i].yesterday=(i>6?struct_data[i-6].rain:0);
+        struct_data[i].rain=log(1.0f+raw_data[i*6+5]);
     }
 }
-int main() {
+class Forecaster{
+    public:
+    int score=0;
+    Weather weather;
+    char weights[295];
+    Forecaster() {
+        for (int i=0; i<295; i++) {
+            weights[i]=(rand()%256)-128;
+        }
+    }
+    Forecaster(const Forecaster* f) {
+        for (int i=0; i<295; i++) {
+            int temp=f->weights[i]+rand()%20-10;
+            temp=max(-128, temp);
+            temp=min(127, temp);
+            weights[i]=temp;
+        }
+    }
+    bool predictor() {
+        float in[7]={weather.temp, weather.humidity, weather.pressure, weather.delta_pressure, weather.wind_speed, weather.wind_dir, weather.rain}; //input layer, 7 neurons
+        float h1[16]; //first hidden layer
+        float h2[8]; //second hidden layer
+        float h3[3]; //output layer
+        float out;
+        int w=0;
+        for (int o=0;o<16;o++) { //multiply inputs with weights for first hidden layer
+            float sum=0;
+            for (int i=0;i<7;i++) {
+                sum+=in[i]*weights[w];
+                w++;
+            }
+            sum+=weights[w]; //add biases
+            w++;
+            h1[o]=ReLU(sum/128.0f);
+        }
+        for (int o=0;o<8;o++) { //repeat for second hidden layer
+            float sum=0;
+            for (int i=0;i<16;i++) {
+                sum+=h1[i]*weights[w];
+                w++;
+            }
+            sum+=weights[w];
+            w++;
+            h2[o]=ReLU(sum/128.0f);
+        }
+        for (int o=0;o<3;o++) { //repeat for third hidden layer
+            float sum=0;
+            for (int i=0;i<8;i++) {
+                sum+=h2[i]*weights[w];
+                w++;
+            }
+            sum+=weights[w];
+            w++;
+            h3[o]=ReLU(sum/128.0f);
+        }
+        for (int o=0;o<1;o++) { //repeat for last neuron
+            float sum=0;
+            for (int i=0;i<3;i++) {
+                sum+=h3[i]*weights[w];
+                w++;
+            }
+            sum+=weights[w];
+            w++;
+            out=sum;
+        }
+        return out>0;
+    }
+};
+class Forecast_tester {
 
+};
+int main() {
+    srand(time(nullptr));
+    parse();
 }
