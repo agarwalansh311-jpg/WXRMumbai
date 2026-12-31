@@ -59,7 +59,7 @@ class Forecaster{
             weights[i]=temp;
         }
     }
-    bool predictor() {
+    bool predict() {
         float in[7]={weather.temp, weather.humidity, weather.pressure, weather.delta_pressure, weather.wind_speed, weather.wind_dir, weather.rain}; //input layer, 7 neurons
         float h1[16]; //first hidden layer
         float h2[8]; //second hidden layer
@@ -110,9 +110,41 @@ class Forecaster{
     }
 };
 class Forecast_tester {
-
+    public:
+    Forecaster* f1;
+    Forecaster* f2;
+    Forecast_tester() {}
+    Forecast_tester(Forecaster* f, Forecaster* F) {
+        f1=f;
+        f2=F;
+    }
+    bool test() {
+        f1->score=0;
+        f2->score=0;
+        for (int i=0; i<100; i++) {
+            int index=rand()%61311+3;
+            Weather hour=struct_data[index];
+            f1->weather=hour;
+            f2->weather=hour;
+            bool prediction1=f1->predict();
+            bool prediction2=f2->predict();
+            bool rained=(struct_data[index+6].rain>0);
+            float rain=(struct_data[index+6].rain);
+            int score=1;
+            if (rain>2.1518f) score=6;
+            else if (rain>0.4055f) score=4;
+            else if (rain>0) score=2;
+            if (prediction1==rained) f1->score+=score;
+            else f1->score-=score;
+            if (prediction2==rained) f2->score+=score;
+            else f2->score-=score;
+        }
+        return f1->score>f2->score;
+    }
 };
+
 int main() {
     srand(time(nullptr));
     parse();
+
 }
