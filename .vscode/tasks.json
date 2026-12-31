@@ -14,7 +14,8 @@
 				"-static",
 				"${file}",
 				"-o",
-				"${fileDirname}\\${fileBasenameNoExtension}.exe"
+				"${fileDirname}\\${fileBasenameNoExtension}.exe",
+				"-lws2_32"
 			],
 			"options": {
 				"cwd": "c:\\Users\\onkaar\\Desktop\\Codes\\New folder\\Dev-Cpp\\TDM-GCC-64\\bin"

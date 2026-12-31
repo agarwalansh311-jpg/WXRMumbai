@@ -1,0 +1,40 @@
+#define _WIN32_WINNT 0x0A00
+#include "libraries/httplib.h"
+#include "weather.h"
+#include "algorithms/winners.h"
+#include <iostream>
+#include "libraries/json.hpp"
+using json=nlohmann::json;
+using namespace std;
+string url=R"(http://api.open-meteo.com/v1/forecast?latitude=19.1334&longitude=72.9133&hourly=temperature_2m,relative_humidity_2m,surface_pressure,wind_speed_10m,wind_direction_10m,precipitation&past_hours=3&forecast_hours=1&timezone=Asia%2FKolkata)";
+int main() {
+    Weather w;
+    httplib::Client cli("http://api.open-meteo.com");
+    auto res=cli.Get(R"(/v1/forecast?latitude=19.1334&longitude=72.9133&hourly=temperature_2m,relative_humidity_2m,surface_pressure,wind_speed_10m,wind_direction_10m,precipitation&past_hours=3&forecast_hours=1&timezone=Asia%2FKolkata)");
+    if (!res || res->status/100!=2) return 1;
+    json j = json::parse(res->body);
+    w.temp=(j["hourly"]["temperature_2m"][3].get<float>())/20-0.5;
+    w.humidity=(j["hourly"]["relative_humidity_2m"][3].get<float>()/100)-0.5;
+    w.pressure=(j["hourly"]["surface_pressure"][3].get<float>()/1008)-1;
+    w.delta_pressure=(w.pressure-(j["hourly"]["surface_pressure"][0].get<float>()/1008-1))*200;
+    w.wind_speed=(j["hourly"]["wind_speed_10m"][3].get<float>()/20)-0.5;
+    w.wind_dir=sin(j["hourly"]["wind_direction_10m"][3].get<float>()*M_PI/180);
+    w.rain=log(1.0f+j["hourly"]["precipitation"][3].get<float>());
+    Forecaster weathermen[10];
+    int rain=0;
+    for (int p=0; p<10; p++) {
+        for (int i=0; i<295; i++) {
+            weathermen[p].weights[i]=winner_all[p][i];
+        }
+    }
+    for (int i=0; i<10; i++) {
+        weathermen[i].weather=w;
+        if (weathermen[i].predict()) {
+            rain+=10;
+        }
+    }
+    if (rain==0) rain=1;
+    if (rain==100) rain=98;
+    cout << "The forecast predicts " << rain << R"(% chance of rain 6 hours later)" << endl;
+    system("pause");
+}
