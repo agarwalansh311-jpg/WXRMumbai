@@ -16,8 +16,8 @@ Forecaster winner; //winner
 Forecaster* Pwinner=&winner; //point for 1st place position
 Forecaster* matches[11]={match,match1,match2,match3,match4,match5,match6,match7,match8,match9,Pwinner}; //array of tournaments
 int main() {
-    parse();
-    #pragma omp parallel for schedule(dynamic)
+    parse(); //make the data readable to the code
+    #pragma omp parallel for schedule(dynamic) //run on all cores
     for (int i=0;i<1024;i++) { //start with random players
         match[i]=Forecaster();
     }
@@ -33,11 +33,11 @@ int main() {
                 }
             }
         }
-        match[0]=winner;
-        #pragma omp parallel for schedule(dynamic) //run in parallel
-        for (int i=0;i<1023;i++) {
-            if (g>1000) {
-                match[i]=Forecaster(&winner, 3);
+        match[0]=winner; //keep the best
+        #pragma omp parallel for schedule(dynamic)
+        for (int i=1;i<1024;i++) { //repopulate the first array
+            if (g>1000) { //if many generations have passed
+                match[i]=Forecaster(&winner, 3); //use finer mutations
             } else {
                 match[i]=Forecaster(&winner);
             }
@@ -45,11 +45,11 @@ int main() {
         cout << g << "\n"; //output generation number for progress tracking
     }
     int number;
-    cout << "Enter algorithm number";
+    cout << "Enter algorithm number"; //give number for separating weights
     cin >> number;
-    ofstream outf("algorithms/winner"+to_string(number)+".h");
+    ofstream outf("algorithms/winner"+to_string(number)+".h"); //create file with that number for an array with that number
     outf << "#pragma once\n";
-    outf << "char winner[295]={";
+    outf << "char winner"+to_string(number)+"[295]={";
     for (int i=0; i<295; i++) {
         outf << (int)winner.weights[i] << ",";
     }
