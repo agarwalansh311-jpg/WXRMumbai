@@ -16,13 +16,12 @@ Forecaster winner; //winner
 Forecaster* Pwinner=&winner; //point for 1st place position
 Forecaster* matches[11]={match,match1,match2,match3,match4,match5,match6,match7,match8,match9,Pwinner}; //array of tournaments
 int main() {
-    srand(time(nullptr));
     parse();
     #pragma omp parallel for schedule(dynamic)
     for (int i=0;i<1024;i++) { //start with random players
         match[i]=Forecaster();
     }
-    for (int g=0;g<1000;g++) { //5000 generations
+    for (int g=0;g<2000;g++) { //5000 generations
         for (int i=0;i<10;i++) { //10 tournaments
             #pragma omp parallel for schedule(dynamic) //run tournaments in parallel
             for (int j=0;j<1024>>i;j+=2) { //run matches for how big they are (1024>>i) and for 2 people per game (j+=2)
@@ -37,11 +36,18 @@ int main() {
         match[0]=winner;
         #pragma omp parallel for schedule(dynamic) //run in parallel
         for (int i=0;i<1023;i++) {
-            match[i]=Forecaster(&winner); //refill first matches with mutations of the best player for last generation
+            if (g>1000) {
+                match[i]=Forecaster(&winner, 3);
+            } else {
+                match[i]=Forecaster(&winner);
+            }
         }
         cout << g << "\n"; //output generation number for progress tracking
     }
-    ofstream outf("winner.h");
+    int number;
+    cout << "Enter algorithm number";
+    cin >> number;
+    ofstream outf("algorithms/winner"+to_string(number)+".h");
     outf << "#pragma once\n";
     outf << "char winner[295]={";
     for (int i=0; i<295; i++) {

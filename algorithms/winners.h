@@ -1,0 +1,11 @@
+#include "winner0.h"
+#include "winner1.h"
+#include "winner2.h"
+#include "winner3.h"
+#include "winner4.h"
+#include "winner5.h"
+#include "winner6.h"
+#include "winner7.h"
+#include "winner8.h"
+#include "winner9.h"
+char* winner_all[10]={winner0, winner1, winner2, winner3, winner4, winner5, winner6, winner7, winner8, winner9};

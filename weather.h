@@ -1,8 +1,18 @@
 #pragma once
 #include "data.h"
 #include <cmath>
-#include <cstdlib>
 #include <ctime>
+#include <cstdint>
+uint32_t custom_rand() {
+    thread_local uint32_t state = 0;
+    if (state == 0) {
+        state = (uint32_t)time(nullptr) ^ (uint32_t)(uintptr_t)&state;
+    }
+    state ^= state << 13;
+    state ^= state >> 17;
+    state ^= state << 5;
+    return state;
+}
 float max(float a, float b) {
     if (a>b) {
         return a;
@@ -48,12 +58,20 @@ class Forecaster{
     char weights[295];
     Forecaster() {
         for (int i=0; i<295; i++) {
-            weights[i]=(rand()%256)-128;
+            weights[i]=(custom_rand()%256)-128;
         }
     }
     Forecaster(const Forecaster* f) {
         for (int i=0; i<295; i++) {
-            int temp=f->weights[i]+rand()%21-10;
+            int temp=f->weights[i]+custom_rand()%21-10;
+            temp=max(-128, temp);
+            temp=min(127, temp);
+            weights[i]=temp;
+        }
+    }
+    Forecaster(const Forecaster* f, int step) {
+        for (int i=0; i<295; i++) {
+            int temp=f->weights[i]+custom_rand()%7-3;
             temp=max(-128, temp);
             temp=min(127, temp);
             weights[i]=temp;
@@ -121,8 +139,8 @@ class Forecast_tester {
     bool test() {
         f1->score=0;
         f2->score=0;
-        for (int i=0; i<100; i++) {
-            int index=rand()%61311+3;
+        for (int i=0; i<200; i++) {
+            int index=custom_rand()%61311+3;
             Weather hour=struct_data[index];
             f1->weather=hour;
             f2->weather=hour;
