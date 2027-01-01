@@ -21,7 +21,7 @@ int main() {
     for (int i=0;i<1024;i++) { //start with random players
         match[i]=Forecaster();
     }
-    for (int g=0;g<2000;g++) { //5000 generations
+    for (int g=0;g<2000;g++) { //2000 generations
         for (int i=0;i<10;i++) { //10 tournaments
             #pragma omp parallel for schedule(dynamic) //run tournaments in parallel
             for (int j=0;j<1024>>i;j+=2) { //run matches for how big they are (1024>>i) and for 2 people per game (j+=2)

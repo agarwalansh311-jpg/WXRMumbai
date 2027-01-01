@@ -54,7 +54,7 @@ int main() {
             }
         }
     }
-    cout << (float)100*weathermen[0].score/26280.0f << endl; //percentage accuracy overall (including dry hours)
+    cout << (float)100*weathermen[0].score/26177.0f << endl; //percentage accuracy overall (including dry hours)
     cout << (float)100*drizzle_caught/(float)drizzle_total << endl; //percentage accuracy for drizzles
     cout << (float)100*rain_caught/(float)rain_total << endl; //percentage accuracy for moderate rain
     cout << (float)100*heavy_caught/(float)heavy_total << endl; //percentage accuracy for heavy rain
