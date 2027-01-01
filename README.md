@@ -1,5 +1,5 @@
 # WXRMumbai
-The repository is a custom built and trained rain prediction algorithm trained on data from Powai, Mumbai (19.1334° N, 72.9133° E) in order to increase accuracy and decrease size of the model.
+The repository is a custom built and trained rain prediction algorithm trained on data from Powai, Mumbai (19.1334° N, 72.9133° E) in order to increase accuracy and decrease size of the model. It predicts rain 6 hours in advance.
 
 # Why WXRMumbai?
 In tropical areas such as Mumbai, rain comes and goes with minimal warning, thus predicting rain may be quite difficult for globally trained models. This can lead to spoilt plans or difficult and potentially dangerous travel.
@@ -22,8 +22,13 @@ The ensemble was then tested using data from 2024 to 2026 inclusive, and you can
 5. Recompile tester.cpp and forecast.cpp
 6. Run tester.exe if you want benchmarks and forecast.exe for making use of the ensemble for its intended purpose
 
+# Keep in mind
+Please make sure to replace the latitude and longitude in the API call for the csv and the API call in forecast.exe.
+Also make sure to enter the process numbers in trainer.exe correctly.
+The code will not work properly for CPUs without AVX2 or AVX-512 registers, please recompile locally if you do not have them.
+
 # Screenshot of tester.exe
-##### this is a screenshot of its accuracies as a percentage, showing overall accuracy, accuracy for drizzles, accuracy for moderate rains, and accuracy for heavy rains respectively
+#### this is a screenshot of its accuracies as a percentage, showing overall accuracy, accuracy for drizzles, accuracy for moderate rains, and accuracy for heavy rains respectively
 ![alt text](image.png)
 
 # Credit
