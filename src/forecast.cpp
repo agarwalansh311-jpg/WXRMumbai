@@ -1,9 +1,9 @@
 #define _WIN32_WINNT 0x0A00 //required because "httplib.h uses windows 10 and above function calls"
-#include "libraries/httplib.h" //header for http requests
+#include "../libraries/httplib.h" //header for http requests
 #include "weather.h"
-#include "algorithms/winners.h"
+#include "../algorithms/winners.h"
 #include <iostream>
-#include "libraries/json.hpp" //header for json parsing
+#include "../libraries/json.hpp" //header for json parsing
 using json=nlohmann::json;
 using namespace std;
 string url=R"(http://api.open-meteo.com/v1/forecast?latitude=19.1334&longitude=72.9133&hourly=temperature_2m,relative_humidity_2m,surface_pressure,wind_speed_10m,wind_direction_10m,precipitation&past_hours=3&forecast_hours=1&timezone=Asia%2FKolkata)"; //the full API call to open-meteo (change the latitude and longitude for your own region)

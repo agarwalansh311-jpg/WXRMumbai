@@ -1,5 +1,5 @@
 #include "weather.h" //combined header library
-#include "algorithms/winners.h" //weights of the 10 AI models
+#include "../algorithms/winners.h" //weights of the 10 AI models
 #include <iostream>
 using namespace std;
 int main() {

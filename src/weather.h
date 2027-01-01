@@ -1,5 +1,5 @@
 #pragma once
-#include "raw_data/data.h" //raw data array
+#include "../raw_data/data.h" //raw data array
 #include <cmath>
 #include <ctime>
 #include <cstdint>
