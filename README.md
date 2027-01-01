@@ -23,13 +23,13 @@ The ensemble was then tested using data from 2024 to 2026 inclusive, and you can
 6. Run tester.exe if you want benchmarks and forecast.exe for making use of the ensemble for its intended purpose
 
 # Keep in mind
-Please make sure to replace the latitude and longitude in the API call for the csv and the API call in forecast.exe.
+Please make sure to replace the latitude and longitude in the API call for the csv and the API call in forecast.cpp.
 Also make sure to enter the process numbers in trainer.exe correctly.
 The code will not work properly for CPUs without AVX2 or AVX-512 registers, please recompile locally if you do not have them.
 
 # Screenshot of tester.exe
 #### this is a screenshot of its accuracies as a percentage, showing overall accuracy, accuracy for drizzles, accuracy for moderate rains, and accuracy for heavy rains respectively
-![alt text](image.png)
+![alt text](image/image.png)
 
 # Credit
 Credits to open-meteo for the satellite data, IMD for rain classification values, Visual Studio Code as an IDE, nlohmann json for the json string parsing, and cpp-httplib for making the API calls.
